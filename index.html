@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon activité Discord</title>
+</head>
+<body>
+    <h1>Bienvenue dans mon activité !</h1>
+
+    <script src="https://embedded-app-sdk.discordsays.com/sdk.js"></script>
+    <script>
+        const { discordSDK } = window;
+
+        async function init() {
+            await discordSDK.ready();
+            const auth = await discordSDK.commands.authenticate();
+
+            console.log("Connecté en tant que :", auth.user);
+        }
+
+        init();
+    </script>
+</body>
+</html>
